@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment - Parity & CRC</title>
+
+    <style>
+        body { font-family: Arial; margin:0; background:#fff9c4; }
+
+        .logo img {
+            width:120px;
+            display:block;
+            margin:20px auto;
+        }
+
+        .header {
+            text-align:center;
+            background:#fbc02d;
+            padding:20px;
+        }
+
+        .section {
+            background:#fffde7;
+            margin:20px;
+            padding:15px;
+            border-radius:10px;
+        }
+
+        h2 { color:#e65100; }
+
+        input, select {
+            width:100%;
+            padding:8px;
+            margin:6px 0;
+        }
+
+        button {
+            padding:10px;
+            background:#f57f17;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        .result {
+            background:white;
+            padding:10px;
+            margin-top:10px;
+            border-radius:5px;
+        }
+
+        .cover {
+            text-align:center;
+            padding:100px 20px;
+            background:#fff59d;
+        }
+
+        @media print {
+            button { display:none; }
+            body { background:white; }
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+
+
+<!-- LOGO -->
+<div class="logo">
+    <img src="https://tse1.mm.bing.net/th/id/OIP.Kf_SMk6YXNp21IXZJIeETwAAAA?pid=Api&P=0&h=180">
+</div>
+
+<!-- COVER PAGE -->
+<div class="cover">
+    <h1>Computer Networks Assignment</h1>
+    <h2>Parity Check & CRC</h2>
+    <p><b>Name:</b> SHIVAM VERMA</p>
+    <p><b>Roll No:</b> 202310101110439</p>
+    <p><b>Subject:</b> Computer Network</p>
+    <p><b>Subject Code:</b> UCS6007</p>
+    <p><b>Group:</b> CX-65</p>
+    <p><b>Submitted by:</b> Jasmine</p>
+</div>
+
+
+<div class="header">
+    <h1>Computer Networks</h1>
+    <h2>Parity Check & CRC</h2>
+</div>
+<div class="section">
+    <h1>Parity Check in Computer Networks</h1>
+    <h2>🔹 Introduction</h2>
+    <h3>Parity Check is one of the simplest error detection techniques used in data communication. It is mainly used to detect errors that may occur during the transmission of binary data from sender to receiver.
+
+        In this method, an extra bit called a parity bit is added to the original data before transmission. This parity bit helps the receiver identify whether the data has been corrupted or not.</h3>
+    <h1>1. Even Parity</h1>
+    <h3>•In even parity, the total number of 1s in the data (including the parity bit) must be even.</h3>
+
+       <h3> If the number of 1s in the original data is already even → parity bit = 0</h3>
+       <h3> If the number of 1s is odd → parity bit = 1</h3>
+     <h1>   🔸 Example:</h1>
+
+       <h3> Data: 1010110</h3>
+       <h3> Number of 1s = 4 (even)</h3>
+        <h3>Parity bit = 0</h3>
+
+       <h3> Transmitted Data: 10101100</h3>
+
+    <h1>2. Odd Parity</h1>
+  <h3> In odd parity, the total number of 1s must be odd.
+
+       <h3> If number of 1s is even → parity bit = 1</h3>
+        <h3>If number of 1s is already odd → parity bit = 0</h3>
+        <h1>🔸 Example:</h1>
+
+        <h3>Data: 1010111</h3>
+        <h3>Number of 1s = 5 (odd)</h3>
+       <h3> Parity bit = 1</h3>
+
+       <h3> Transmitted Data: 10101111</h3>
+    <h1>🔹 Applications</h1>
+    <h3>Used in simple communication systems</h3>
+    <h3>Used in memory systems (RAM)</h3>
+    <h3>Used where low complexity is required</h3>
+    <h1>🔹 Error Detection at Receiver</h1>
+    <h3>• The receiver again counts the number of 1s:
+
+       <h3> If the parity condition is satisfied → No Error</h3>
+        <h3>If not → Error detected</h3>
+
+</div>
+<!-- PARITY THEORY -->
+<div class="section">
+    <h1>Parity Check (Theory)</h1>
+    <p>• Simple error detection method</p>
+    <p>• Adds a parity bit</p>
+    <p>• Even parity → total 1s even</p>
+    <p>• Odd parity → total 1s odd</p>
+    <p><b>Limitation:</b> Cannot detect 2-bit errors</p>
+</div>
+
+<!-- PARITY EXAMPLE -->
+<div class="section">
+    <h1>Parity Example</h1>
+    <p>Data: 1010110 → 4 ones (even)</p>
+    <p>Parity bit = 0 → Sent: 10101100</p>
+
+    <p>Data: 1010111 → 5 ones (odd)</p>
+    <p>Parity bit = 1 → Sent: 10101111</p>
+</div>
+
+<!-- PARITY CALCULATOR -->
+<div class="section">
+    <h2>Parity Calculator</h2>
+    <input id="parityData" placeholder="Enter binary data">
+    <select id="parityType">
+        <option value="even">Even</option>
+        <option value="odd">Odd</option>
+    </select>
+    <button onclick="calculateParity()">Calculate</button>
+    <div class="result" id="parityResult"></div>
+</div>
+
+<!-- CRC THEORY -->
+<div class="section">
+    <h1>Cyclic Redundancy Check (CRC)</h1>
+    <h1>•🔹 Introduction</h1>
+
+    <h3> Cyclic Redundancy Check (CRC) is a powerful and widely used error detection technique in computer networks. It is more reliable than parity check and is used in real-world systems like Ethernet, USB, and wireless communication.
+
+        CRC treats the data as a binary polynomial and performs division using a predefined generator polynomial. </h3>
+    <h1>•🔹Steps of CRC Algorithm </h1>
+    <h2>Step 1: Append Zeros</h2>
+    <h3>Append (n-1) zeros to the data, where n is the number of bits in the generator.</h3>
+    <h2>Step 2: Perform Division</h2>
+    <h3>Divide the new data by the generator polynomial using XOR operation (not normal division).</h3>
+    <h2>Step 3: Find Remainder</h2>
+    <h3>The remainder obtained is the CRC value.</h3>
+    <h2>Step 4: Form Transmitted Frame</h2>
+    <h3>Replace the appended zeros with the CRC remainder.</h3>
+    <h2>Step 5: Receiver Verification</h2>
+    <h3>The receiver divides the received data by the same generator:
+
+       <h3> If remainder = 0 → No Error</h3>
+       <h3> If remainder ≠ 0 → Error Detected</h3>
+    <h1>CRC Theory</h1>
+    <p>• Advanced error detection technique</p>
+    <p>• Uses XOR division</p>
+    <p>• Generates remainder (CRC)</p>
+    <p>• Sent data = Data + CRC</p>
+</div>
+
+<!-- CRC STEPS -->
+<div class="section">
+    <h1>CRC Steps</h1>
+    <p>1. Append zeros</p>
+    <p>2. Divide by generator</p>
+    <p>3. Get remainder</p>
+    <p>4. Send data + remainder</p>
+    <p>5. Receiver checks</p>
+</div>
+
+<!-- CRC EXAMPLE -->
+<div class="section">
+    <h1>CRC Example</h1>
+    <p>Data: 1101</p>
+    <p>Generator: 1011</p>
+    <p>Appended: 1101000</p>
+    <p>CRC: 101</p>
+    <p>Final Data: 1101101</p>
+    <h1>🔹 Advantages of CRC</h1>
+    <h3>Detects multiple-bit errors
+        Highly reliable and efficient
+        Used in real communication protocols
+        Better than parity and checksum methods</h3>
+
+</div>
+<!-- CRC CALCULATOR -->
+<div class="section">
+    <h1>CRC Calculator</h1>
+    <input id="data" placeholder="Enter data">
+    <input id="generator" placeholder="Enter generator">
+    <button onclick="calculateCRC()">Calculate</button>
+    <div class="result" id="crcResult"></div>
+</div>
+    <div class="section">
+        <h1>🆚 Difference Between Parity Check and CRC</h1><pre><h3>
+
+        Feature	          Parity Check           	CRC
+        Complexity  	  Very Simple	            Complex
+        Error Detection   Single-bit	            Multiple-bit
+        Accuracy          Low	                    High
+        Usage	          Basic systems      	    Real-world networks
+        Method</h3></pre>
+    <h1>🎯 Conclusion</h1>
+    <h3>Parity Check is a simple and low-cost method for detecting errors but is limited in its capability.</h3>
+        <h3>On the other hand, CRC is a powerful and reliable error detection technique widely used in modern communication systems.</h3>
+        <h3> Due to its ability to detect multiple types of errors, CRC is preferred in most networking applications.</h3>
+</div>
+
+<!-- PRINT BUTTON -->
+<div style="position:fixed; bottom:20px; right:20px;">
+    <button onclick="window.print()">Print / Save PDF</button>
+</div>
+
+<script>
+    function calculateParity(){
+     let data = document.getElementById("parityData").value;
+     let type = document.getElementById("parityType").value;
+     let ones = data.split('1').length - 1;
+     let parityBit = (type === "even") ? (ones % 2 === 0 ? 0 : 1) : (ones % 2 === 0 ? 1 : 0);
+
+     document.getElementById("parityResult").innerHTML =
+     "Total 1s: " + ones +
+     "<br>Parity Bit: " + parityBit +
+     "<br>Sent Data: " + data + parityBit;
+    }
+
+    function xor(a,b){
+     let result = '';
+     for(let i=1;i<b.length;i++){
+     result += (a[i] === b[i]) ? '0' : '1';
+     }
+     return result;
+    }
+
+    function calculateCRC(){
+     let data = document.getElementById("data").value;
+     let generator = document.getElementById("generator").value;
+     let appended = data + '0'.repeat(generator.length-1);
+     let temp = appended.substr(0, generator.length);
+
+     for(let i=generator.length; i<=appended.length; i++){
+     if(temp[0] === '1'){
+     temp = xor(generator, temp) + appended[i];
+     } else {
+     temp = xor('0'.repeat(generator.length), temp) + appended[i];
+     }
+     }
+
+     let crc = temp.substr(temp.length - (generator.length-1));
+     let finalData = data + crc;
+
+     document.getElementById("crcResult").innerHTML =
+     "CRC: " + crc + "<br>Final Data: " + finalData;
+    }
+</script>
+
+</body>
+</html>
